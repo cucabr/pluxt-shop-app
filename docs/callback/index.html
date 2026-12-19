@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Autorização do Pluxt Shop</title>
+  </head>
+  <body>
+    <main>
+      <h1>Autorização recebida</h1>
+      <p>Copie o código temporário abaixo e volte ao terminal local. Ele só será usado para concluir o OAuth.</p>
+      <pre id="code">Código não encontrado na URL.</pre>
+      <button id="copy" type="button">Copiar código</button>
+    </main>
+    <script>
+      const code = new URLSearchParams(location.search).get("code");
+      const output = document.querySelector("#code");
+      const button = document.querySelector("#copy");
+      if (code) output.textContent = code;
+      button.addEventListener("click", () => code && navigator.clipboard.writeText(code));
+    </script>
+  </body>
+</html>
