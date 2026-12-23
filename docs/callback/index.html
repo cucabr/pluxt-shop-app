@@ -8,16 +8,17 @@
   <body>
     <main>
       <h1>Autorização recebida</h1>
-      <p>Copie o código temporário abaixo e volte ao terminal local. Ele só será usado para concluir o OAuth.</p>
-      <pre id="code">Código não encontrado na URL.</pre>
-      <button id="copy" type="button">Copiar código</button>
+      <p id="status">Aguardando o código temporário do Mercado Livre.</p>
     </main>
     <script>
       const code = new URLSearchParams(location.search).get("code");
-      const output = document.querySelector("#code");
-      const button = document.querySelector("#copy");
-      if (code) output.textContent = code;
-      button.addEventListener("click", () => code && navigator.clipboard.writeText(code));
+      const status = document.querySelector("#status");
+      if (code) {
+        status.textContent = "Concluindo a autorização no computador local…";
+        const callback = new URL("http://localhost:3333/pluxt-shop-app/callback/");
+        callback.search = location.search;
+        location.replace(callback);
+      }
     </script>
   </body>
 </html>
